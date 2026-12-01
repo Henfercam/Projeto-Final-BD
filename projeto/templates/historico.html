@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f6f2;
+            color: #333;
+        }
+
+        header {
+            background-color: white;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        nav a:hover {
+            color: #829477;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+        .lista {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .nome {
+            flex: 1;
+        }
+
+        .nome p {
+            margin-top: 5px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .acoes {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            padding: 7px 12px;
+            background-color: white;
+            border: 1px solid #aaa;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #829477;
+            color: white;
+        }
+
+        .excluir:hover {
+            background-color: #b85c5c;
+            border-color: #b85c5c;
+        }
+
+        .vazio {
+            text-align: center;
+            color: #888;
+            padding: 40px;
+        }
+
+        /* MODAL */
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background-color: #00000040;
+            backdrop-filter: blur(7px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .overlay.ativo {
+            display: flex;
+        }
+
+        .modal {
+            background-color: white;
+            width: 450px;
+            max-width: 100%;
+            padding: 25px;
+            position: relative;
+        }
+
+        .fechar {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 25px;
+            border: none;
+            background: none;
+        }
+
+        .modal h2 {
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .informacao {
+            margin-bottom: 15px;
+        }
+
+        .informacao h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .informacao p {
+            font-size: 14px;
+            color: #666;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="/">Início</a>
+        <a href="/dicionario">Dicionário</a>
+        <a href="/criacao">Criação</a>
+        <a href="/historico">Histórico</a>
+    </nav>
+</header>
+
+<main>
+
+    <h1>Histórico de Buquês</h1>
+
+    <div class="lista">
+
+        {% for buque in buques %}
+
+        <div class="item">
+
+            <div class="nome">
+                <strong>{{ buque.nome }}</strong>
+                <p>
+                    Criado em:
+                    {{ buque.data_criacao.strftime('%d/%m/%Y %H:%M') }}
+                </p>
+            </div>
+
+            <div class="acoes">
+
+                <button
+                    onclick="inspecionar(this)"
+                    data-nome="{{ buque.nome }}"
+                    data-mensagem="{{ buque.mensagem }}"
+                    data-flor1="{{ buque.flor1 or '' }}"
+                    data-flor2="{{ buque.flor2 or '' }}"
+                    data-flor3="{{ buque.flor3 or '' }}"
+                    data-flor4="{{ buque.flor4 or '' }}"
+                    data-data="{{ buque.data_criacao.strftime('%d/%m/%Y %H:%M') }}"
+                >
+                    Inspecionar
+                </button>
+
+                <form
+                    action="{{ url_for('deletar', id=buque.id) }}"
+                    method="POST"
+                    onsubmit="return confirm('Deseja excluir este buquê?')"
+                >
+                    <button type="submit" class="excluir">
+                        Excluir
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="vazio">
+            <p>Nenhum buquê foi criado ainda.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+<!-- MODAL -->
+
+<div class="overlay" id="overlay">
+
+    <div class="modal">
+
+        <button class="fechar" onclick="fecharModal()">×</button>
+
+        <h2 id="nome">Nome do buquê</h2>
+
+        <div class="informacao">
+            <h3>Mensagem</h3>
+            <p id="mensagem"></p>
+        </div>
+
+        <div class="informacao">
+            <h3>Flores selecionadas</h3>
+            <p id="flores"></p>
+        </div>
+
+        <div class="informacao">
+            <h3>Data de criação</h3>
+            <p id="data"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    const overlay = document.getElementById("overlay");
+
+    function inspecionar(botao) {
+
+        document.getElementById("nome").textContent =
+            botao.dataset.nome;
+
+        document.getElementById("mensagem").textContent =
+            botao.dataset.mensagem;
+
+        document.getElementById("data").textContent =
+            botao.dataset.data;
+
+        let flores = [
+            botao.dataset.flor1,
+            botao.dataset.flor2,
+            botao.dataset.flor3,
+            botao.dataset.flor4
+        ];
+
+        flores = flores.filter(flor => flor !== "");
+
+        document.getElementById("flores").textContent =
+            flores.map(flor => "Flor " + flor).join(", ");
+
+        overlay.classList.add("ativo");
+
+    }
+
+    function fecharModal() {
+        overlay.classList.remove("ativo");
+    }
+
+    overlay.addEventListener("click", function(event) {
+
+        if (event.target === overlay) {
+            fecharModal();
+        }
+
+    });
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            fecharModal();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

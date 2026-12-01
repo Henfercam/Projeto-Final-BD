@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dicionário das Flores</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f3ef;
+            color: #333;
+        }
+
+        header {
+            background: #536b50;
+            padding: 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        #lista-flores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card-flor {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #0002;
+        }
+
+        .card-flor img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .card-flor:hover {
+            transform: scale(1.02);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0008;
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .conteudo-modal {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 450px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .conteudo-modal img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .conteudo-modal button {
+            background: #536b50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="/">Início</a>
+            <a href="/dicionario">Dicionário</a>
+            <a href="/criacao">Criação</a>
+            <a href="/historico">Histórico</a>
+        </nav>
+    </header>
+
+    <h1>Dicionário das Flores</h1>
+
+    <div id="lista-flores"></div>
+
+    <div class="modal" id="modal-detalhes" onclick="if(event.target === this) fecharModal('modal-detalhes')">
+        <div class="conteudo-modal">
+            <img id="detalhe-imagem" src="" alt="">
+
+            <h2 id="detalhe-nome"></h2>
+
+            <h3>Significado</h3>
+            <p id="detalhe-significado"></p>
+
+            <h3>História</h3>
+            <p id="detalhe-historia"></p>
+
+            <h3>Combinações</h3>
+            <p id="detalhe-combinacoes"></p>
+
+            <button onclick="fecharModal('modal-detalhes')">Fechar</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/flores.js') }}"></script>
+
+</body>
+</html>
