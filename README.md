@@ -72,6 +72,8 @@ Banco `linguagem_flores`, com a tabela `buques`:
 | flor1–flor4  | Nomes das flores escolhidas    |
 | data_criacao | Data e hora de criação         |
 
+## Referências
+- ROUX, Jessica. *Floriografia: a linguagem secreta das flores*.
 
 ## Autores
 - Henrique Fernandes — [@Henfercam](https://github.com/Henfercam)
