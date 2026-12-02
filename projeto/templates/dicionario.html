@@ -34,6 +34,7 @@
             text-align: center;
             margin-top: 35px;
         }
+        
 
         #lista-flores {
             display: grid;
@@ -117,6 +118,28 @@
 
     <h1>Dicionário das Flores</h1>
 
+    <div class="filtros-dicionario">
+    <select id="filtro-categoria" onchange="filtrarDicionario()">
+        <option value="todas">Todas as categorias</option>
+        <option value="Desculpas e perdão">Desculpas e perdão</option>
+        <option value="Encorajamento">Encorajamento</option>
+        <option value="Fé e espiritualidade">Fé e espiritualidade</option>
+        <option value="Amizade">Amizade</option>
+        <option value="Gratidão">Gratidão</option>
+        <option value="Luto e simpatia">Luto e simpatia</option>
+        <option value="Desgosto">Desgosto</option>
+        <option value="Amor e romance">Amor e romance</option>
+        <option value="Pais e filhos">Pais e filhos</option>
+        <option value="Aviso e desagrado">Aviso e desagrado</option>
+        <option value="Desejos de bem e felicitações">Desejos de bem e felicitações</option>
+    </select>
+</div>
+
+<div id="lista-flores"></div>
+</div>
+
+<script src="{{ url_for('static', filename='js/flores.js') }}"></script>
+
     <div id="lista-flores"></div>
 
     <div class="modal" id="modal-detalhes" onclick="if(event.target === this) fecharModal('modal-detalhes')">
@@ -137,8 +160,6 @@
             <button onclick="fecharModal('modal-detalhes')">Fechar</button>
         </div>
     </div>
-
-    <script src="{{ url_for('static', filename='js/flores.js') }}"></script>
 
 </body>
 </html>
